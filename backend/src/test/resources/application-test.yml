@@ -1,0 +1,28 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:127.0.0.1}:${DB_PORT:5432}/${DB_NAME:hr_attendance_test}?sslmode=disable
+    username: ${DB_USER:hr_attendance}
+    password: ${DB_PASSWORD:hr_attendance_pw}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+      connection-timeout: 30000
+      initialization-fail-timeout: 30000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+    clean-disabled: false
+
+hr:
+  jwt:
+    secret: test-only-secret-key-0123456789abcdef0123456789
+    access-token-ttl-minutes: 30
+    refresh-token-ttl-days: 7
+  geofence:
+    default-radius-meters: 200
+
+logging:
+  level:
+    org.flywaydb: INFO
